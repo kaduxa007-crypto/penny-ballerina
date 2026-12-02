@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penny the Ballerina Pig</title>
+<meta name="description" content="Learn ballet words in English with Penny the Ballerina Pig: words, actions, sentences and a quiz for kids.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff4fa; --bg2:#f3ecff; --ink:#3b2453; --muted:#7a6390;
+    --pink:#ff7eb6; --pink-d:#e2558f; --lilac:#b79cff; --mint:#5fd4b0; --sun:#ffd166;
+    --card:#ffffff; --shadow:0 6px 0 rgba(59,36,83,.12), 0 12px 28px rgba(59,36,83,.10);
+    --r:24px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Fredoka",system-ui,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(circle at 10% 10%, #ffe1ef 0 120px, transparent 121px),
+      radial-gradient(circle at 92% 30%, #e7dcff 0 160px, transparent 161px),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    background-attachment:fixed; line-height:1.4;
+  }
+  button{font-family:inherit; cursor:pointer}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  /* nav */
+  nav{position:sticky; top:0; z-index:20; background:rgba(255,244,250,.85); backdrop-filter:blur(8px); border-bottom:2px solid #ffd6e8}
+  nav .wrap{display:flex; gap:8px; align-items:center; padding-top:10px; padding-bottom:10px; overflow-x:auto; scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  @media (max-width:420px){ nav .logo{display:none} nav a{padding:6px 10px; font-size:15px} }
+  nav .logo{font-weight:700; font-size:20px; margin-right:auto; white-space:nowrap}
+  nav a{color:var(--ink); text-decoration:none; font-weight:500; padding:6px 12px; border-radius:999px; background:#fff; white-space:nowrap; box-shadow:0 2px 0 rgba(59,36,83,.1)}
+  nav a:hover{background:#ffe1ef}
+
+  section{padding:40px 0}
+  h1,h2{margin:0 0 8px; line-height:1.1}
+  h2{font-size:clamp(28px,5vw,40px)}
+  .ua{color:var(--muted); font-size:.95em}
+  .lead{font-size:clamp(17px,2.4vw,20px); color:var(--muted); margin:0 0 20px}
+
+  /* hero */
+  .hero{display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:center; padding-top:28px}
+  .hero h1{font-size:clamp(38px,7vw,64px)}
+  .hero h1 span{color:var(--pink-d)}
+  .bubble{position:relative; background:#fff; border-radius:var(--r); padding:16px 20px; font-size:clamp(18px,2.6vw,22px); box-shadow:var(--shadow); margin:16px 0 20px}
+  .bubble:after{content:""; position:absolute; right:-14px; top:40%; border:14px solid transparent; border-left-color:#fff; border-right:0}
+  .btn{border:0; border-radius:999px; padding:12px 20px; font-size:18px; font-weight:600; color:#fff; background:var(--pink); box-shadow:0 5px 0 var(--pink-d); transition:transform .1s}
+  .btn:active{transform:translateY(3px); box-shadow:0 2px 0 var(--pink-d)}
+  .btn.alt{background:var(--lilac); box-shadow:0 5px 0 #8d6fe0}
+  .btn.mint{background:var(--mint); box-shadow:0 5px 0 #34a986}
+  .row{display:flex; flex-wrap:wrap; gap:12px}
+  .stage{position:relative; background:linear-gradient(180deg,#5b2a86 0,#7b3aa8 70%,#c9965a 70%,#b07d45 100%); border-radius:32px; padding:24px 12px 10px; box-shadow:var(--shadow); overflow:hidden; text-align:center}
+  .stage:before,.stage:after{content:""; position:absolute; top:0; bottom:30%; width:18%; background:repeating-linear-gradient(90deg,#d6336c 0 10px,#b8255a 10px 20px); border-radius:0 0 40px 0}
+  .stage:before{left:0}
+  .stage:after{right:0; border-radius:0 0 0 40px}
+  .stage .lights{position:absolute; top:6px; left:0; right:0; text-align:center; font-size:20px; letter-spacing:12px; z-index:1}
+  .penny-idle{display:inline-block; animation:bob 2.6s ease-in-out infinite; position:relative; z-index:1}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  .penny{display:inline-block; width:min(240px,60vw); transform-origin:50% 92%}
+  .penny svg{width:100%; height:auto; display:block; overflow:visible}
+
+  /* Penny actions */
+  .arm-l{transform-box:view-box; transform-origin:96px 166px; transition:transform .35s}
+  .arm-r{transform-box:view-box; transform-origin:144px 166px; transition:transform .35s}
+  .head{transform-box:view-box; transform-origin:120px 150px}
+  .do-spin{animation:spin 1.4s ease-in-out}
+  .do-spin .arm-l{transform:rotate(150deg)} .do-spin .arm-r{transform:rotate(-150deg)}
+  @keyframes spin{from{transform:perspective(700px) rotateY(0)}to{transform:perspective(700px) rotateY(720deg)}}
+  .do-jump{animation:jump 1.4s ease-in-out}
+  .do-jump .arm-l{transform:rotate(110deg)} .do-jump .arm-r{transform:rotate(-110deg)}
+  @keyframes jump{0%,50%,100%{transform:translateY(0) scaleY(1)} 10%,60%{transform:translateY(0) scaleY(.9)} 25%,75%{transform:translateY(-90px) scaleY(1.05)}}
+  .do-bow{animation:bow 1.6s ease-in-out}
+  .do-bow .head{animation:bowhead 1.6s ease-in-out}
+  .do-bow .arm-l{transform:rotate(60deg)} .do-bow .arm-r{transform:rotate(-60deg)}
+  @keyframes bow{0%,100%{transform:none} 35%,65%{transform:translateY(14px) scaleY(.93)}}
+  @keyframes bowhead{0%,100%{transform:none} 35%,65%{transform:translateY(18px) rotate(-6deg)}}
+  .do-clap .arm-l{animation:clapL .4s ease-in-out 4}
+  .do-clap .arm-r{animation:clapR .4s ease-in-out 4}
+  @keyframes clapL{0%,100%{transform:rotate(60deg)} 50%{transform:rotate(-38deg)}}
+  @keyframes clapR{0%,100%{transform:rotate(-60deg)} 50%{transform:rotate(38deg)}}
+  .do-wave .arm-r{animation:wave 1.6s ease-in-out}
+  @keyframes wave{0%,100%{transform:rotate(0)} 15%,45%,75%{transform:rotate(-150deg)} 30%,60%,90%{transform:rotate(-115deg)}}
+  .do-dance{animation:dance 1.8s ease-in-out}
+  .do-dance .arm-l{animation:danceL .9s ease-in-out 2}
+  .do-dance .arm-r{animation:danceR .9s ease-in-out 2}
+  @keyframes dance{0%,100%{transform:rotate(0)} 25%{transform:rotate(-10deg) translateX(-14px)} 75%{transform:rotate(10deg) translateX(14px)}}
+  @keyframes danceL{50%{transform:rotate(150deg)}}
+  @keyframes danceR{0%,100%{transform:rotate(-150deg)} 50%{transform:rotate(0)}}
+  .do-stretch{animation:stretch 1.8s ease-in-out}
+  .do-stretch .arm-l{animation:stretchL 1.8s ease-in-out}
+  .do-stretch .arm-r{animation:stretchR 1.8s ease-in-out}
+  @keyframes stretch{0%,100%{transform:none} 30%,75%{transform:translateY(-12px) scaleY(1.06)}}
+  @keyframes stretchL{0%,100%{transform:none} 30%,75%{transform:rotate(170deg)}}
+  @keyframes stretchR{0%,100%{transform:none} 30%,75%{transform:rotate(-170deg)}}
+
+  /* cards */
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px}
+  .card{background:var(--card); border:0; border-radius:var(--r); padding:16px 10px 14px; text-align:center; box-shadow:var(--shadow); color:var(--ink); transition:transform .15s}
+  .card:hover{transform:translateY(-4px) rotate(-1deg)}
+  .card .pic{font-size:56px; height:72px; display:flex; align-items:center; justify-content:center}
+  .card .pic svg{width:72px; height:72px}
+  .card .en{font-size:22px; font-weight:600; margin-top:6px}
+  .card .ua{font-size:15px}
+  .card .snd{font-size:14px; color:var(--pink-d); margin-top:4px}
+  .card.pop{animation:pop .4s}
+  @keyframes pop{50%{transform:scale(1.08)}}
+
+  /* actions */
+  .actions{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center}
+  .verbs{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px}
+  .verb{border:0; border-radius:20px; padding:12px 8px; font-size:20px; font-weight:600; background:#fff; color:var(--ink); box-shadow:var(--shadow)}
+  .verb .e{font-size:30px; display:block}
+  .verb small{display:block; font-weight:400; color:var(--muted); font-size:14px}
+  .verb.on{background:#ffe1ef}
+  .say{min-height:96px; background:#fff; border-radius:var(--r); padding:14px 18px; box-shadow:var(--shadow); margin-top:16px; font-size:clamp(20px,3vw,26px)}
+  .say b{color:var(--pink-d)}
+  .say .ua{font-size:16px; display:block}
+
+  /* sentences */
+  .sent{display:grid; gap:12px}
+  .line{display:flex; align-items:center; gap:12px; background:#fff; border-radius:20px; padding:12px 16px; box-shadow:var(--shadow)}
+  .line .q{flex:1; font-size:clamp(18px,2.6vw,22px)}
+  .line .q .ua{display:block; font-size:15px}
+  .play{flex:none; width:48px; height:48px; border-radius:50%; border:0; background:var(--sun); font-size:22px; box-shadow:0 4px 0 #e0aa2b}
+
+  /* quiz */
+  .quiz{background:#fff; border-radius:32px; padding:20px; box-shadow:var(--shadow)}
+  .qtop{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+  .stars{font-size:24px; letter-spacing:2px; min-height:32px}
+  .qtitle{font-size:clamp(22px,3.4vw,30px); font-weight:600; text-align:center; margin:6px 0 12px}
+  .qshow{display:flex; justify-content:center; min-height:120px}
+  .qshow .stage{width:100%; max-width:380px}
+  .qshow .penny{width:min(190px,50vw)}
+  .bigplay{font-size:64px; width:140px; height:140px; border-radius:50%; border:0; background:var(--sun); box-shadow:0 8px 0 #e0aa2b; animation:bob 1.8s ease-in-out infinite}
+  .opts{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+  .opt{border:3px solid transparent; border-radius:20px; background:#f8f2ff; padding:12px 6px; font-size:22px; font-weight:600; color:var(--ink); min-height:72px}
+  .opt .pic{font-size:52px; display:flex; justify-content:center}
+  .opt .pic svg{width:60px; height:60px}
+  .opt.good{border-color:var(--mint); background:#e3fbf3}
+  .opt.bad{border-color:#ff6b6b; background:#ffecec; animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .fb{text-align:center; font-size:22px; font-weight:600; min-height:34px; margin-top:12px}
+  .done{text-align:center; padding:20px 0}
+  .done .big{font-size:64px}
+
+  .burst{position:fixed; pointer-events:none; font-size:28px; z-index:50; animation:fly 1s ease-out forwards}
+  @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg); opacity:0}}
+
+  footer{padding:30px 0 40px; color:var(--muted); font-size:15px; text-align:center}
+  .tip{background:#fff7d6; border-radius:16px; padding:10px 14px; font-size:15px; color:#6b5520; margin-top:14px}
+
+  @media (max-width:760px){
+    .hero,.actions{grid-template-columns:1fr}
+    .hero{text-align:center}
+    .hero .row{justify-content:center}
+    .bubble:after{display:none}
+    .opts{grid-template-columns:repeat(3,1fr); gap:8px}
+    .opt{font-size:18px}
+    .opt .pic{font-size:42px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    section{padding:28px 0}
+  }
+  @media (prefers-reduced-motion:reduce){ .penny-idle,.bigplay{animation:none} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">🩰 Penny</div>
+    <a href="#words">Words</a>
+    <a href="#actions">Actions</a>
+    <a href="#sentences">Sentences</a>
+    <a href="#quiz">Quiz</a>
+  </div>
+</nav>
+
+<!-- Penny the Pig: original character -->
+<template id="penny-tpl">
+  <div class="penny">
+    <svg viewBox="0 0 240 320" aria-hidden="true">
+      <!-- curly tail -->
+      <path d="M168 200 q18 -6 14 -18 q-4 -10 -12 -2 q-6 8 6 10" fill="none" stroke="#f28fb6" stroke-width="5" stroke-linecap="round"/>
+      <!-- legs -->
+      <path d="M108 222 L104 284" stroke="#ffb3cf" stroke-width="13" stroke-linecap="round"/>
+      <path d="M132 222 L136 284" stroke="#ffb3cf" stroke-width="13" stroke-linecap="round"/>
+      <!-- ballet shoe ribbons -->
+      <path d="M97 270 L111 262 M97 262 L111 270 M129 270 L143 262 M129 262 L143 270" stroke="#ff7eb6" stroke-width="3" stroke-linecap="round"/>
+      <!-- ballet shoes -->
+      <ellipse cx="102" cy="291" rx="13" ry="8" fill="#ff7eb6"/>
+      <ellipse cx="138" cy="291" rx="13" ry="8" fill="#ff7eb6"/>
+      <ellipse cx="99" cy="289" rx="5" ry="2.5" fill="#ffd1e4"/>
+      <ellipse cx="135" cy="289" rx="5" ry="2.5" fill="#ffd1e4"/>
+      <!-- arms -->
+      <g class="arm-l"><path d="M96 166 L72 212" stroke="#ffb3cf" stroke-width="11" stroke-linecap="round"/><circle cx="71" cy="214" r="8" fill="#ffb3cf"/></g>
+      <g class="arm-r"><path d="M144 166 L168 212" stroke="#ffb3cf" stroke-width="11" stroke-linecap="round"/><circle cx="169" cy="214" r="8" fill="#ffb3cf"/></g>
+      <!-- body / leotard -->
+      <path d="M92 160 Q120 148 148 160 L144 214 Q120 222 96 214 Z" fill="#9b7bff"/>
+      <path d="M100 166 Q120 176 140 166" fill="none" stroke="#c9b6ff" stroke-width="3"/>
+      <circle cx="120" cy="186" r="4" fill="#ffd166"/>
+      <!-- tutu -->
+      <path d="M52 214 Q62 198 76 210 Q86 194 100 208 Q110 192 120 206 Q130 192 140 208 Q154 194 164 210 Q178 198 188 214 Q178 232 164 224 Q152 238 140 226 Q130 240 120 228 Q110 240 100 226 Q88 238 76 224 Q62 232 52 214 Z" fill="#ffc6e0" stroke="#ff9cc8" stroke-width="2"/>
+      <path d="M66 214 Q120 204 174 214" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <circle cx="84" cy="216" r="2" fill="#fff"/><circle cx="120" cy="218" r="2" fill="#fff"/><circle cx="156" cy="216" r="2" fill="#fff"/>
+      <!-- head -->
+      <g class="head">
+        <path d="M74 52 L66 14 L102 38 Z" fill="#ffa3c6"/>
+        <path d="M166 52 L174 14 L138 38 Z" fill="#ffa3c6"/>
+        <path d="M76 44 L72 24 L92 38 Z" fill="#ff7eb6"/>
+        <path d="M164 44 L168 24 L148 38 Z" fill="#ff7eb6"/>
+        <circle cx="120" cy="96" r="60" fill="#ffc2da"/>
+        <!-- tiara -->
+        <path d="M98 42 L104 26 L112 38 L120 20 L128 38 L136 26 L142 42 Q120 36 98 42 Z" fill="#ffd166" stroke="#e0aa2b" stroke-width="2"/>
+        <circle cx="120" cy="30" r="3.5" fill="#ff7eb6"/>
+        <!-- eyes -->
+        <ellipse cx="96" cy="84" rx="10" ry="12" fill="#fff"/>
+        <ellipse cx="144" cy="84" rx="10" ry="12" fill="#fff"/>
+        <circle cx="98" cy="86" r="6.5" fill="#3b2453"/>
+        <circle cx="142" cy="86" r="6.5" fill="#3b2453"/>
+        <circle cx="100" cy="83" r="2.2" fill="#fff"/>
+        <circle cx="144" cy="83" r="2.2" fill="#fff"/>
+        <path d="M84 68 l-6 -5 M88 66 l-3 -7 M156 68 l6 -5 M152 66 l3 -7" stroke="#3b2453" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- cheeks -->
+        <ellipse cx="80" cy="112" rx="10" ry="6" fill="#ff8fbd" opacity=".6"/>
+        <ellipse cx="160" cy="112" rx="10" ry="6" fill="#ff8fbd" opacity=".6"/>
+        <!-- snout -->
+        <ellipse cx="120" cy="110" rx="22" ry="16" fill="#ff9cc4"/>
+        <ellipse cx="112" cy="110" rx="4.5" ry="6" fill="#d9558c"/>
+        <ellipse cx="128" cy="110" rx="4.5" ry="6" fill="#d9558c"/>
+        <!-- smile -->
+        <path d="M106 134 Q120 146 134 134" fill="none" stroke="#3b2453" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+</template>
+
+<!-- tutu picture for cards -->
+<template id="tutu-tpl">
+  <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 14 h24 l-2 22 h-20 Z" fill="#9b7bff"/><path d="M4 44 Q10 32 18 40 Q24 30 32 38 Q40 28 48 38 Q56 30 62 40 Q70 32 76 44 Q70 56 62 50 Q54 60 48 52 Q40 62 32 52 Q24 60 18 50 Q10 56 4 44 Z" fill="#ffc6e0" stroke="#ff9cc8" stroke-width="2"/><path d="M14 44 Q40 38 66 44" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
+</template>
+
+<header class="wrap hero">
+  <div>
+    <h1>Hello! I'm <span>Penny</span> the Ballerina Pig!</h1>
+    <p class="ua">Привіт! Я Пенні — свинка-балерина. Вчимо англійську разом!</p>
+    <div class="bubble" id="heroSay">I love ballet. I can <b>spin</b>, <b>jump</b> and <b>bow</b>. Let's dance!</div>
+    <div class="row">
+      <button class="btn" id="heroHello">🔊 Say hello</button>
+      <a class="btn alt" href="#words" style="text-decoration:none">🩰 Let's start</a>
+    </div>
+  </div>
+  <div class="stage" id="heroStage">
+    <div class="lights">✨ ⭐ ✨</div>
+    <div class="penny-idle" data-penny></div>
+  </div>
+</header>
+
+<section id="words">
+  <div class="wrap">
+    <h2>🩰 Ballet words</h2>
+    <p class="lead">Tap a card and listen. Say it with Penny! <span class="ua">Натисни на картку, послухай і повтори.</span></p>
+    <div class="grid" id="wordGrid"></div>
+  </div>
+</section>
+
+<section id="actions">
+  <div class="wrap">
+    <h2>💃 What can Penny do?</h2>
+    <p class="lead">Tap a word — Penny will do it! <span class="ua">Натисни на дію — і Пенні її покаже. А тепер ти!</span></p>
+    <div class="actions">
+      <div class="stage">
+        <div class="lights">⭐ ✨ ⭐</div>
+        <div data-penny id="actPenny" style="position:relative;z-index:1"></div>
+      </div>
+      <div>
+        <div class="verbs" id="verbs"></div>
+        <div class="say" id="actSay">Tap a word! 👆<span class="ua">Обери дію</span></div>
+        <div class="tip">👧 Teacher tip: when Penny spins, children stand up and spin too. Then they say “I can spin!”</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sentences">
+  <div class="wrap">
+    <h2>💬 Let's talk</h2>
+    <p class="lead">Listen and repeat. <span class="ua">Слухай і повторюй.</span></p>
+    <div class="sent" id="sentList"></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <h2>⭐ Quiz time!</h2>
+    <p class="lead">Help Penny get 8 stars. <span class="ua">Допоможи Пенні зібрати 8 зірочок.</span></p>
+    <div class="quiz" id="quizBox"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Penny the Ballerina Pig is an original character made for English lessons. 🐷🩰<br>
+    Sound uses your browser's voice — turn the volume up! 🔊
+  </div>
+</footer>
+
+<script>
+  // ---------- data ----------
+  const WORDS = [
+    {en:"ballet shoes", ua:"балетки", e:"🩰"},
+    {en:"tutu", ua:"пачка (спідничка)", svg:"tutu"},
+    {en:"music", ua:"музика", e:"🎵"},
+    {en:"mirror", ua:"дзеркало", e:"🪞"},
+    {en:"ribbon", ua:"стрічка, бантик", e:"🎀"},
+    {en:"crown", ua:"корона", e:"👑"},
+    {en:"flowers", ua:"квіти", e:"💐"},
+    {en:"star", ua:"зірка", e:"⭐"},
+    {en:"theatre", ua:"театр", e:"🎭"},
+    {en:"ticket", ua:"квиток", e:"🎟️"},
+    {en:"dancer", ua:"танцівниця", e:"💃"},
+    {en:"teacher", ua:"вчителька", e:"👩‍🏫"}
+  ];
+  const VERBS = [
+    {en:"spin", ing:"spinning", ua:"крутитися", e:"🌀"},
+    {en:"jump", ing:"jumping", ua:"стрибати", e:"⬆️"},
+    {en:"bow", ing:"bowing", ua:"вклонятися", e:"🙇"},
+    {en:"clap", ing:"clapping", ua:"плескати", e:"👏"},
+    {en:"wave", ing:"waving", ua:"махати рукою", e:"👋"},
+    {en:"dance", ing:"dancing", ua:"танцювати", e:"💃"},
+    {en:"stretch", ing:"stretching", ua:"тягнутися", e:"🙆"}
+  ];
+  const SENTENCES = [
+    {en:"Hello! My name is Penny.", ua:"Привіт! Мене звати Пенні."},
+    {en:"I am a ballerina.", ua:"Я балерина."},
+    {en:"I have a pink tutu.", ua:"У мене рожева пачка."},
+    {en:"I have ballet shoes.", ua:"У мене є балетки."},
+    {en:"I can spin and jump.", ua:"Я вмію крутитися і стрибати."},
+    {en:"Can you dance? Yes, I can!", ua:"Ти вмієш танцювати? Так, умію!"},
+    {en:"I love music!", ua:"Я люблю музику!"},
+    {en:"Thank you! Goodbye!", ua:"Дякую! До побачення!"}
+  ];
+
+  // ---------- speech ----------
+  let voice = null;
+  function pickVoice(){
+    if(!("speechSynthesis" in window)) return;
+    const vs = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang));
+    voice = vs.find(v => /female|zira|samantha|aria|jenny|google us english/i.test(v.name)) || vs.find(v=>/en-US/i.test(v.lang)) || vs[0] || null;
+  }
+  if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function say(text){
+    if(!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; if(voice) u.voice = voice;
+    u.rate = 0.85; u.pitch = 1.25;
+    speechSynthesis.speak(u);
+  }
+
+  // ---------- Penny ----------
+  const tpl = document.getElementById("penny-tpl");
+  function makePenny(host){ host.appendChild(tpl.content.cloneNode(true)); return host.querySelector(".penny"); }
+  document.querySelectorAll("[data-penny]").forEach(makePenny);
+  function act(p, verb){
+    VERBS.forEach(v => p.classList.remove("do-"+v.en));
+    void p.offsetWidth;
+    p.classList.add("do-"+verb);
+  }
+  function pic(w){
+    if(w.svg) return document.getElementById(w.svg+"-tpl").innerHTML;
+    return w.e;
+  }
+
+  // hero
+  const heroPenny = document.querySelector("#heroStage .penny");
+  document.getElementById("heroHello").onclick = () => {
+    say("Hello! I'm Penny the ballerina pig. I love ballet. Let's dance!");
+    act(heroPenny, "wave");
+  };
+  heroPenny.onclick = () => { act(heroPenny, "spin"); say("Wheee! I can spin!"); };
+  heroPenny.style.cursor = "pointer";
+
+  // words
+  const grid = document.getElementById("wordGrid");
+  WORDS.forEach(w => {
+    const b = document.createElement("button");
+    b.className = "card";
+    b.innerHTML = `<div class="pic">${pic(w)}</div><div class="en">${w.en}</div><div class="ua">${w.ua}</div><div class="snd">🔊 listen</div>`;
+    b.onclick = () => { say(w.en); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); };
+    grid.appendChild(b);
+  });
+
+  // actions
+  const actPenny = document.querySelector("#actPenny .penny");
+  const verbsBox = document.getElementById("verbs");
+  const actSay = document.getElementById("actSay");
+  VERBS.forEach(v => {
+    const b = document.createElement("button");
+    b.className = "verb";
+    b.innerHTML = `<span class="e">${v.e}</span>${v.en}<small>${v.ua}</small>`;
+    b.onclick = () => {
+      verbsBox.querySelectorAll(".verb").forEach(x=>x.classList.remove("on"));
+      b.classList.add("on");
+      act(actPenny, v.en);
+      actSay.innerHTML = `Penny can <b>${v.en}</b>! Look, she is <b>${v.ing}</b>.<br>Can you ${v.en}? — Yes, I can! 🙋<span class="ua">Пенні вміє ${v.ua}! А ти?</span>`;
+      say(`Penny can ${v.en}! Look, she is ${v.ing}. Can you ${v.en}? Yes, I can!`);
+    };
+    verbsBox.appendChild(b);
+  });
+
+  // sentences
+  const sl = document.getElementById("sentList");
+  SENTENCES.forEach(s => {
+    const d = document.createElement("div");
+    d.className = "line";
+    d.innerHTML = `<button class="play" aria-label="Listen">🔊</button><div class="q">${s.en}<span class="ua">${s.ua}</span></div>`;
+    d.querySelector("button").onclick = () => say(s.en);
+    sl.appendChild(d);
+  });
+
+  // ---------- quiz ----------
+  const box = document.getElementById("quizBox");
+  const TOTAL = 8;
+  let qi = 0, score = 0, qs = [];
+  const shuffle = a => a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  function others(list, item, n){ return shuffle(list.filter(x=>x!==item)).slice(0,n); }
+
+  function buildQuiz(){
+    const vs = shuffle(VERBS), ws = shuffle(WORDS);
+    qs = [];
+    for(let i=0;i<TOTAL;i++){
+      if(i%2===0){ const v = vs[i/2 % vs.length]; qs.push({type:"act", ans:v, opts:shuffle([v,...others(VERBS,v,2)])}); }
+      else { const w = ws[(i-1)/2 % ws.length]; qs.push({type:"word", ans:w, opts:shuffle([w,...others(WORDS,w,2)])}); }
+    }
+    qi = 0; score = 0; showQ();
+  }
+  function stars(){ return "⭐".repeat(score) + "☆".repeat(TOTAL-score); }
+
+  function showQ(){
+    if(qi >= TOTAL) return finish();
+    const q = qs[qi];
+    let locked = false, tries = 0;
+    box.innerHTML = `
+      <div class="qtop"><div><b>Question ${qi+1}</b> / ${TOTAL}</div><div class="stars">${stars()}</div></div>
+      <div class="qtitle">${q.type==="act" ? "What is Penny doing? 🤔" : "Listen and find! 👂"}<div class="ua" style="font-size:16px;font-weight:400">${q.type==="act" ? "Що робить Пенні?" : "Послухай і знайди картинку"}</div></div>
+      <div class="qshow" id="qshow"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>`;
+    const show = box.querySelector("#qshow"), opts = box.querySelector("#opts"), fb = box.querySelector("#fb");
+    let replay;
+    if(q.type==="act"){
+      show.innerHTML = `<div class="stage"><div class="lights">✨ ⭐ ✨</div><div data-penny style="position:relative;z-index:1"></div></div>`;
+      const p = makePenny(show.querySelector("[data-penny]"));
+      replay = () => act(p, q.ans.en);
+      p.style.cursor = "pointer"; p.onclick = replay;
+      setTimeout(replay, 300);
+    } else {
+      show.innerHTML = `<button class="bigplay" aria-label="Listen">🔊</button>`;
+      replay = () => say(q.ans.en);
+      show.querySelector("button").onclick = replay;
+      setTimeout(replay, 400);
+    }
+    q.opts.forEach(o => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.innerHTML = q.type==="act" ? `${o.e}<br>${o.en}` : `<div class="pic">${pic(o)}</div>`;
+      b.onclick = () => {
+        if(locked) return;
+        if(o === q.ans){
+          locked = true; b.classList.add("good");
+          if(tries===0) score++;
+          const praise = ["Great job!","Well done!","Super!","Yes! Clever you!","Brilliant!"][Math.floor(Math.random()*5)];
+          fb.innerHTML = `✅ ${praise} <span class="ua">— ${q.type==="act" ? "She is "+q.ans.ing+"." : q.ans.en}</span>`;
+          say(q.type==="act" ? `${praise} She is ${q.ans.ing}.` : `${praise} ${q.ans.en}!`);
+          burst(b);
+          box.querySelector(".stars").textContent = stars();
+          setTimeout(()=>{ qi++; showQ(); }, 2200);
+        } else {
+          tries++; b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad");
+          fb.innerHTML = `🙈 Try again! <span class="ua">Спробуй ще раз!</span>`;
+          say("Oops! Try again!");
+          setTimeout(replay, 900);
+        }
+      };
+      opts.appendChild(b);
+    });
+  }
+
+  function finish(){
+    box.innerHTML = `<div class="done">
+      <div class="big">${score>=6 ? "🏆" : "🌸"}</div>
+      <div class="qtitle">You got ${score} of ${TOTAL} stars!</div>
+      <div class="stars" style="text-align:center">${stars()}</div>
+      <p class="ua">${score>=6 ? "Чудово! Ти справжня зірка балету!" : "Молодець! Спробуй ще раз — буде ще краще!"}</p>
+      <div data-penny></div><br>
+      <button class="btn mint" id="again">🔁 Play again</button></div>`;
+    const p = makePenny(box.querySelector("[data-penny]"));
+    setTimeout(()=>act(p,"bow"), 300);
+    say(score>=6 ? `Wow! ${score} stars! You are a ballet star! Thank you!` : `${score} stars. Good try! Let's play again!`);
+    box.querySelector("#again").onclick = buildQuiz;
+    for(let i=0;i<3;i++) setTimeout(()=>burst(box.querySelector(".big")), i*300);
+  }
+
+  function burst(el){
+    const r = el.getBoundingClientRect();
+    const em = ["⭐","✨","🌸","💖","🎀"];
+    for(let i=0;i<12;i++){
+      const s = document.createElement("span");
+      s.className = "burst"; s.textContent = em[i%em.length];
+      s.style.left = (r.left + r.width/2) + "px"; s.style.top = (r.top + r.height/2) + "px";
+      const a = Math.random()*Math.PI*2, d = 60 + Math.random()*90;
+      s.style.setProperty("--x", Math.cos(a)*d+"px"); s.style.setProperty("--y", Math.sin(a)*d+"px");
+      document.body.appendChild(s); setTimeout(()=>s.remove(), 1000);
+    }
+  }
+
+  // start quiz screen
+  box.innerHTML = `<div class="done"><div class="big">🩰</div><div class="qtitle">Ready? <span class="ua" style="font-size:18px">Готові?</span></div><button class="btn" id="go">▶ Start the quiz</button></div>`;
+  box.querySelector("#go").onclick = buildQuiz;
+</script>
+</body>
+</html>
